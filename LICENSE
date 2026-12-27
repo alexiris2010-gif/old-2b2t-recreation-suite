@@ -22,11 +22,34 @@ SOFTWARE.
 
 ---
 
-NOTE ON REACT NATIVE FIX
+NOTE ON THE MIT-LICENSED PORTION OF THIS REPOSITORY
 
-The "React Native Fix" plugin included in this suite is a derivative work
-based on the React plugin by cyberpwn (https://github.com/cyberpwnn/React).
-The additional `apollo` package in this fork is licensed under MIT; the
-upstream React code retains its original license. Before distributing the
-compiled React Native Fix binary, confirm the original React license and
-include the appropriate upstream notice.
+This MIT license applies to:
+- Lava2016 Mixto (source and binary)
+- TpsHold (source and binary)
+- The documentation, configuration samples, and README files in this
+  repository
+
+NOTE ON REACT AND THE "REACT NATIVE FIX" FORK
+
+The React plugin (upstream) is Copyright (c) 2016 Overcode Technologies
+(cyberpwn) and is governed by a proprietary End User License Agreement.
+A copy of the EULA is distributed inside the React JAR as
+`META-INF/eula.txt`. The EULA prohibits, among other things:
+
+- Copying, sharing, distributing, re-selling, offering for re-sale,
+  transferring, or sub-licensing React in whole or in part.
+- Modifying, reverse engineering, disassembling, or decompiling React.
+- Creating any derivative works or other works based upon or derived
+  from React in whole or in part.
+
+Consequently:
+
+- The "React Native Fix" binary IS NOT distributed in this repository.
+- The `apollo` package source is NOT published here as derivative source.
+- The documentation under `docs/plugins/react-native-fix.md` describes
+  the structure of the fork for reproducibility by holders of a valid
+  React license, NOT as a distributable derivative work.
+
+To use React legally in a server, obtain a license directly from
+Overcode Technologies (cyberpwn).
