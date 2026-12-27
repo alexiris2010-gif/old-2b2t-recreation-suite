@@ -30,7 +30,7 @@ Lo que caracteriza el fenómeno:
 |---|---|---|
 | **React Native Fix** | `4.2.7p-1.12.2-native-fix` | Fork del React de cyberpwn con la capa `apollo`. Congela líquidos y redstone cuando detecta inestabilidad, activa `paperConfig.fastDrainLava` por mundo, y tiene un `NativeRecovery` que descongela por lotes a un ritmo controlado. |
 | **Lava2016 Mixto** | `0.4.0` | Intercepta la generación de cobblestone agua-lava a nivel `BlockPhysicsEvent` y la hace de forma controlada, por sesiones por-mundo, con reentrance guards y throttling temporal. Replica el look "batcheado" del optimizador de fluidos que 2b2t tenía en 2016. |
-| **TPS Hold** | Pendiente | Fija los TPS del servidor en un valor configurable (típico: 1-8) para forzar el estado de "lag" permanente que React necesita para activar su supresión de líquidos. _Se publicará en una release posterior._ |
+| **TpsHold** | `5.1` | Fija los TPS del servidor a un techo configurable (1-8) usando intervalos aleatorizados entre ticks (clase `Pulse`) para que la caída de TPS parezca orgánica en lugar de un plano fijo. Es el que mantiene al servidor por debajo del umbral `low.tps` de React y por tanto el que activa la supresión constante de líquidos. Comando: `/tpshold <off\|1-8>`. |
 
 Los binarios (`.jar`) se distribuyen en la pestaña [Releases](../../releases) del repo, no en el árbol de código.
 
@@ -76,7 +76,7 @@ freeze-all-liquid-on-lag: true
 **React** (`plugins/React/reactions/action-instability-cause.yml`):
 ```yaml
 low:
-  tps: 16.8  # con TPS Hold a 8, el servidor está siempre por debajo → suppress siempre activo
+  tps: 16.8  # con TpsHold a 8, el servidor está siempre por debajo → suppress siempre activo
 ```
 
 **World settings** (`plugins/React/worlds/<nombre>-settings.yml`):
@@ -92,9 +92,9 @@ save:
 /lava2016 on <nombre-del-mundo>
 ```
 
-**TPS Hold**:
+**TpsHold**:
 ```
-/tpshold 8      # o 1 si quieres el extremo
+/tpshold 8      # o 1 si quieres el extremo. Ajusta el techo; off lo desactiva.
 ```
 
 ---
@@ -106,7 +106,7 @@ El flujo durante un lavacast en el server configurado así:
 ```
 [Jugador coloca lava source]
          ↓
-[TPS Hold mantiene TPS artificialmente bajo]
+[TpsHold mantiene TPS artificialmente bajo con intervalos aleatorizados]
          ↓
 [React detecta inestabilidad continua → activa freeze-all-liquid]
          ↓
@@ -150,12 +150,12 @@ Una versión más detallada del proceso se publicará en un post de Reddit en r/
 - **React** original por **cyberpwn** — repo original: https://github.com/cyberpwnn/React
 - **Capa Apollo y Native Fix** por **FUAN389FUNA3F**
 - **Lava2016 Mixto** por **FUAN389FUNA3F**, con asistencia de ChatGPT y Claude en depuración
-- **TPS Hold** por **FUAN389FUNA3F**
+- **TpsHold** por **FUAN389FUNA3F**
 - **FitMC** por su vídeo mostrando el freezing de líquidos en 2b2t, pieza clave para la identificación del React
 
 ## Licencia
 
-- **Plugins propios** (Lava2016 Mixto, capa Apollo, TPS Hold): **MIT** — ver [`LICENSE`](./LICENSE).
+- **Plugins propios** (Lava2016 Mixto, capa Apollo, TpsHold): **MIT** — ver [`LICENSE`](./LICENSE).
 - **React Native Fix** es un fork derivado del React de cyberpwn. Antes de distribuir el binario completo en una release, hay que confirmar la licencia del repo original y adjuntar la nota correspondiente. Mientras tanto, solo se distribuye la capa `apollo` como código separado.
 
 ---
