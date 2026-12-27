@@ -8,11 +8,11 @@ Spoiler: no es un bug, no es un render raro, no es una técnica secreta de grief
 
 Este suite empaqueta esa combinación para que cualquier admin pueda reproducirla.
 
+![Lavacast con el suite activado — look de 2b2t 2018 reproducido en server privado](docs/images/hero-lavacast.png)
+
 ---
 
 ## El look que reproduce este suite
-
-> _Capturas comparativas pendientes de añadir (2b2t 2018-2019 vs server de pruebas 2026)._
 
 Lo que caracteriza el fenómeno:
 
@@ -120,6 +120,14 @@ El flujo durante un lavacast en el server configurado así:
          ↓
 Resultado: cresta sólida, paredes incompletas, bloques flotando, huecos en el agua.
 ```
+
+### Comparativa visual
+
+Mismo lavacast construido de las dos formas. En vanilla, el cobblegen propaga en todas direcciones y rellena la pirámide limpia. Con el suite activado, la cresta cristaliza pero las paredes exteriores quedan incompletas, con estrías visibles y bloques sueltos — el look característico del 2b2t 2018.
+
+| Vanilla (sin plugins) | Con el suite activado |
+|---|---|
+| ![vanilla](docs/images/comparison-vanilla.png) | ![con suite](docs/images/comparison-with-suite.png) |
 
 ---
 
