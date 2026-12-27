@@ -142,8 +142,6 @@ Portando React a 1.12.2 se descubrió que Paper tenía una opción oculta llamad
 
 El plugin **Lava2016 Mixto** es independiente: reproduce otro fenómeno distinto, el look de los lavacasts de 2016 (antes del React), que presentaba geometrías "batcheadas" compatibles con la hipótesis de que Hausemaster usaba por entonces un optimizador de fluidos tipo `LiquidTickOptimizer` que calculaba las cristalizaciones agrupadas en lugar de propagándolas célula a célula.
 
-Una versión más detallada del proceso se publicará en un post de Reddit en r/2b2t; el borrador final está en [`docs/reddit-post-final.md`](./docs/reddit-post-final.md).
-
 ---
 
 ## Créditos
