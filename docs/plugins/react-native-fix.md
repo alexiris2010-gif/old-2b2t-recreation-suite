@@ -2,7 +2,14 @@
 
 **Fork del React de cyberpwn para Paper 1.12.2, con una capa `apollo` que activa `paperConfig.fastDrainLava` por mundo y descongela líquidos por lotes.**
 
-> **Nota de licencia**: este plugin es un trabajo derivado del [React de cyberpwn](https://github.com/cyberpwnn/React). Antes de distribuir el binario compilado en una release, hay que confirmar la licencia del repo original y adjuntar la nota correspondiente. Por eso, por ahora, este plugin no está en Releases; solo se documenta aquí el código nuevo (la capa `apollo`).
+> **⚠️ Licencia propietaria — este plugin no se distribuye en Releases.**
+>
+> El React de cyberpwn está protegido por una EULA propietaria (© 2016 Overcode Technologies, ver `META-INF/eula.txt` dentro del JAR original) que prohíbe explícitamente:
+> - Copiar, compartir, redistribuir o re-vender el JAR
+> - Crear trabajos derivados u obras basadas en React en todo o en parte
+> - Modificar, descompilar, hacer ingeniería inversa
+>
+> Por tanto, **este repositorio NO incluye el binario de React Native Fix** en Releases, aunque sí se documenta aquí cómo funciona la capa `apollo` para que alguien con una licencia válida de React pueda reproducirla. Para usar React legalmente en un servidor, hay que contactar con cyberpwn / Overcode Technologies.
 
 ## Qué hace
 
@@ -66,10 +73,10 @@ Ver [`configs/`](../../configs) del repo para los ficheros completos.
 
 ## Limitaciones conocidas
 
+- **Licencia propietaria del upstream**. No distribuible públicamente (ver aviso al principio).
 - **1.12.2 estricto**. El paquete `net.minecraft.server.v1_12_R1` está hardcodeado en `NativeRecovery`. Un port a 1.10/1.11 requiere cambiar los imports NMS y recompilar.
 - **Paper obligatorio**. Chequeo explícito de `git-Paper-1492` en la versión. En Spigot puro no arranca.
 - **`paperConfig.fastDrainLava` puede no existir en todos los builds de Paper**. Si el flag no está, Apollo logra un warning y continúa; en ese caso solo tendrás la congelación vía React, sin la evaporación rápida.
-- **Licencia upstream por confirmar**. No distribuir el binario completo hasta revisar.
 
 ## Combinación con el resto del suite
 
