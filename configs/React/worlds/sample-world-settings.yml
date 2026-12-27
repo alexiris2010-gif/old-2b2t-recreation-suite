@@ -1,0 +1,34 @@
+# IMPORTANTE: renombrar este archivo al nombre exacto de tu mundo con sufijo -settings.yml
+# Ejemplo: si tu mundo se llama 'lavacasts_test', renómbralo a 'lavacasts_test-settings.yml'.
+#
+# El look de 2b2t 2018 depende de desactivar auto-save y de guardar durante el lag,
+# para que los chunks se escriban en estado "sucio" con las updates pendientes.
+
+save:
+  timings:
+    min-wait-minutes: 5
+    max-wait-minutes: 30
+  conditions:
+    # Guardar durante el lag para fijar el estado "congelado" en disco.
+    save-while-lagging: true
+    save-after-gc: true
+  # Auto-save desactivado para que React controle el ciclo de guardado.
+  auto-save: false
+  before-save:
+    cull-entities: true
+    cull-drops: true
+    purge-chunks: true
+entities:
+  assume-no-side-effects:
+  - ARMOR_STAND
+  - EXPERIENCE_ORB
+  disable-stacking: false
+physics:
+  # Dejar todo en false para no activar atajos de físicas que rompen el look buscado.
+  async-tnt: false
+  fast-fall: false
+  fast-decay: false
+config:
+  version: 1
+chunks:
+  prevent-new-chunks: false

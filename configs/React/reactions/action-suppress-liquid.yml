@@ -1,0 +1,14 @@
+config:
+  version: 1
+component:
+  # Suppresses liquid if and only if the instability threshold reaches a limit for liquid.
+  # Default Value: true
+  enable: true
+  # Default Value: 20
+  interval: 20
+action-suppress-liquid:
+  # Freeze all liquid temporarily until the lag stops. ESTA ES LA CLAVE DE TODO EL SUITE.
+  # Con el server a TPS bajos (TPS Hold), React detecta inestabilidad constante y mantiene
+  # los líquidos congelados, lo que produce las paredes incompletas del lavacast.
+  # Default Value: true
+  freeze-all-liquid-on-lag: true

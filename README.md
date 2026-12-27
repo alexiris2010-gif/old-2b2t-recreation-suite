@@ -1,2 +1,157 @@
-# old-2b2t-recreation-suite
-Replica el comportamiento de líquidos y lavacasts del 2b2t clásico (2016-2019) en un servidor privado de pruebas. Suite de plugins para Paper 1.12.2.
+# Old-2b2t Recreation Suite
+
+**Reproduce el comportamiento de líquidos y lavacasts del 2b2t clásico (2016-2019) en un servidor privado de pruebas.**
+
+Este proyecto es el resultado de varios meses de investigación sobre por qué los lavacasts del 2b2t de 2017-2019 quedaban con formas imposibles de replicar en vanilla: crestas solidificadas limpias, paredes incompletas, agua con huecos, lava congelada en el aire y geometrías "batcheadas" que parecían de otra versión del juego.
+
+Spoiler: no es un bug, no es un render raro, no es una técnica secreta de griefeo. Es una combinación específica de plugins de optimización que, cuando se usan juntos y el servidor está bajo lag constante, producen ese look como **efecto secundario** del proceso de supresión de líquidos.
+
+Este suite empaqueta esa combinación para que cualquier admin pueda reproducirla.
+
+---
+
+## El look que reproduce este suite
+
+> _Capturas comparativas pendientes de añadir (2b2t 2018-2019 vs server de pruebas 2026)._
+
+Lo que caracteriza el fenómeno:
+
+- La **cresta** (bloques de contacto directo agua-lava source) cristaliza como cobblestone
+- Las **paredes exteriores** se quedan incompletas o directamente no se forman
+- **Tierra y bloques sueltos** quedan flotando en el perímetro
+- El **agua adyacente** presenta huecos que no se rellenan solos
+- En el extremo: **lava literalmente congelada en el aire** (vídeo de FitMC de 2018 confirmando el fenómeno)
+
+---
+
+## Qué hay dentro
+
+| Plugin | Versión | Papel en la receta |
+|---|---|---|
+| **React Native Fix** | `4.2.7p-1.12.2-native-fix` | Fork del React de cyberpwn con la capa `apollo`. Congela líquidos y redstone cuando detecta inestabilidad, activa `paperConfig.fastDrainLava` por mundo, y tiene un `NativeRecovery` que descongela por lotes a un ritmo controlado. |
+| **Lava2016 Mixto** | `0.4.0` | Intercepta la generación de cobblestone agua-lava a nivel `BlockPhysicsEvent` y la hace de forma controlada, por sesiones por-mundo, con reentrance guards y throttling temporal. Replica el look "batcheado" del optimizador de fluidos que 2b2t tenía en 2016. |
+| **TPS Hold** | Pendiente | Fija los TPS del servidor en un valor configurable (típico: 1-8) para forzar el estado de "lag" permanente que React necesita para activar su supresión de líquidos. _Se publicará en una release posterior._ |
+
+Los binarios (`.jar`) se distribuyen en la pestaña [Releases](../../releases) del repo, no en el árbol de código.
+
+---
+
+## Compatibilidad de versiones
+
+Los binarios están compilados para **Paper 1.12.2**. Ese es el único entorno probado.
+
+| Versión | Estado | Comentario |
+|---|---|---|
+| **1.12.2** | ✅ Funciona | Versión estudiada y testeada |
+| **1.10 / 1.11** | ⚠️ Portable | React de cyberpwn existía para esas versiones; Lava2016 habría que recompilar contra `v1_10_R1` o `v1_11_R1`. Confirmar que `paperConfig.fastDrainLava` existe en el Paper de esa versión |
+| **1.13+** | ❌ Requiere reescritura | Mojang reescribió el sistema de fluidos (FluidState) y eliminó el sistema de metadata (`getRawData`/`setRawData`). Un port sería un rediseño, no una recompilación |
+
+Si alguien quiere portar a 1.10/1.11, los dos puntos de cambio están en:
+- Imports NMS en `NativeRecovery.java` del React
+- Chequeo de versión en `onEnable` del Lava2016
+
+---
+
+## Instalación
+
+1. Montar un Paper 1.12.2 limpio.
+2. Descargar los JARs de la [última release](../../releases/latest).
+3. Copiarlos a `plugins/`.
+4. Arrancar el servidor una vez para generar los `config.yml` por defecto.
+5. Parar el servidor.
+6. Copiar los ficheros del directorio `configs/` de este repo encima de los generados por React.
+7. Arrancar el servidor y probar con `/lava2016 on <nombre-del-mundo>` y `/tpshold 8`.
+
+---
+
+## Configuración recomendada
+
+Las configuraciones concretas para replicar el look del 2018 están en [`configs/`](./configs). Puntos clave:
+
+**React** (`plugins/React/reactions/action-suppress-liquid.yml`):
+```yaml
+freeze-all-liquid-on-lag: true
+```
+
+**React** (`plugins/React/reactions/action-instability-cause.yml`):
+```yaml
+low:
+  tps: 16.8  # con TPS Hold a 8, el servidor está siempre por debajo → suppress siempre activo
+```
+
+**World settings** (`plugins/React/worlds/<nombre>-settings.yml`):
+```yaml
+save:
+  auto-save: false              # preserva el estado "sucio" del chunk
+  conditions:
+    save-while-lagging: true    # guarda mid-lag para fijar la corrupción
+```
+
+**Lava2016**:
+```
+/lava2016 on <nombre-del-mundo>
+```
+
+**TPS Hold**:
+```
+/tpshold 8      # o 1 si quieres el extremo
+```
+
+---
+
+## Cómo funciona todo junto
+
+El flujo durante un lavacast en el server configurado así:
+
+```
+[Jugador coloca lava source]
+         ↓
+[TPS Hold mantiene TPS artificialmente bajo]
+         ↓
+[React detecta inestabilidad continua → activa freeze-all-liquid]
+         ↓
+[ActionSuppressLiquid cancela BlockFromToEvent → líquidos no fluyen]
+         ↓
+[Apollo activa paperConfig.fastDrainLava → la lava que sí fluye se evapora]
+         ↓
+[Lava2016 intercepta el contacto agua-lava source → forma cobblestone de forma controlada]
+         ↓
+[NativeRecovery descongela por lotes → algunas celdas vuelven a la vida tarde]
+         ↓
+Resultado: cresta sólida, paredes incompletas, bloques flotando, huecos en el agua.
+```
+
+---
+
+## Breve historia del proyecto
+
+Entre 2017 y 2019, los lavacasts de 2b2t tenían un look que ningún jugador externo conseguía replicar en un mundo propio. La hipótesis popular era "bug de físicas", pero nadie documentó el mecanismo.
+
+Este proyecto nació del intento de reproducirlo. Tras varios meses de pruebas (empezando en Bedrock PS5, pasando luego a Spigot 1.8, y acabando en Paper 1.12.2), se identificó el plugin **React de cyberpwn** como componente principal: su `ActionSuppressLiquid` cancela eventos de flujo de líquido cuando el servidor está bajo lag, lo que deja la cresta sólida pero no las paredes. La pista decisiva vino de un vídeo de **FitMC** donde él mismo tenía que relogear para descongelar líquidos en el aire, confirmando que React estaba corriendo en 2b2t.
+
+El React estaba originalmente escrito para Spigot 1.8. Hubo que portarlo a 1.12.2, y en ese proceso se descubrió que Paper tenía una opción oculta llamada `fastDrainLava` que, combinada con la supresión de React, producía el look exacto. La capa `apollo` encapsula esto como fork.
+
+El plugin **Lava2016 Mixto** es independiente: reproduce otro fenómeno distinto, el look de los lavacasts de 2016 (antes del React), que presentaba geometrías "batcheadas" compatibles con la hipótesis de que Hausemaster usaba por entonces un optimizador de fluidos tipo `LiquidTickOptimizer` que calculaba las cristalizaciones agrupadas en lugar de propagándolas célula a célula.
+
+Una versión más detallada del proceso se publicará en un post de Reddit en r/2b2t; el borrador del outline está en [`docs/reddit-post-draft.md`](./docs/reddit-post-draft.md).
+
+---
+
+## Créditos
+
+- **React** original por **cyberpwn** — repo original: https://github.com/cyberpwnn/React
+- **Capa Apollo y Native Fix** por **FUAN389FUNA3F**
+- **Lava2016 Mixto** por **FUAN389FUNA3F**, con asistencia de ChatGPT y Claude en depuración
+- **TPS Hold** por **FUAN389FUNA3F**
+- **FitMC** por su vídeo mostrando el freezing de líquidos en 2b2t, pieza clave para la identificación del React
+
+## Licencia
+
+- **Plugins propios** (Lava2016 Mixto, capa Apollo, TPS Hold): **MIT** — ver [`LICENSE`](./LICENSE).
+- **React Native Fix** es un fork derivado del React de cyberpwn. Antes de distribuir el binario completo en una release, hay que confirmar la licencia del repo original y adjuntar la nota correspondiente. Mientras tanto, solo se distribuye la capa `apollo` como código separado.
+
+---
+
+## Contribuir
+
+Si tienes capturas de 2b2t de 2015-2019 que muestren los fenómenos descritos, si jugaste en aquella época y tienes información sobre los plugins que usaba Hausemaster, o si quieres portar los binarios a 1.10/1.11, abre un issue. Toda ayuda bienvenida.

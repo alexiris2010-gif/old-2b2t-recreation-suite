@@ -1,0 +1,51 @@
+action-instability-cause:
+  high:
+    # High liquids flow counts?
+    # Default Value: 4096
+    liquid: 4096
+    chunk:
+      # High chunk gens/s counts?
+      # Default Value: 18
+      generation: 18
+    drop:
+      # Default Value: 1024
+      count: 1024
+    # High redstone counts?
+    # Default Value: 4096
+    redstone: 4096
+    memory:
+      chunk:
+        # Default Value: 0.9
+        percent: 0.9
+      # Default Value: 0.8
+      percent: 0.8
+    worldedit:
+      # High world edit BPS?
+      # Default Value: 10000
+      bps: 10000
+    # High tnt/s counts?
+    # Default Value: 256
+    tnt: 256
+    # Low SPMS
+    # Default Value: 1
+    spms: 1
+    entity:
+      # Default Value: 8192
+      count: 8192
+  # Slow down flyers who are flying at very fast speeds until chunk lag has stopped
+  # Default Value: true
+  slow-fast-flyers-temporarily: true
+  low:
+    # What is considered a low tps? Lag?
+    # Default Value: 16.8
+    # Con TPS Hold a 1-8, el server está SIEMPRE por debajo de este umbral,
+    # lo que mantiene a React en estado "unstable" permanente y activa
+    # la supresión de líquidos en cada instante.
+    tps: 16.8
+component:
+  # Default Value: true
+  enable: true
+  # Default Value: 10
+  interval: 10
+config:
+  version: 1
