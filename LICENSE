@@ -32,24 +32,27 @@ This MIT license applies to:
 
 NOTE ON REACT AND THE "REACT NATIVE FIX" FORK
 
-The React plugin (upstream) is Copyright (c) 2016 Overcode Technologies
-(cyberpwn) and is governed by a proprietary End User License Agreement.
-A copy of the EULA is distributed inside the React JAR as
-`META-INF/eula.txt`. The EULA prohibits, among other things:
+The React plugin has had two distinct licensing eras:
 
-- Copying, sharing, distributing, re-selling, offering for re-sale,
-  transferring, or sub-licensing React in whole or in part.
-- Modifying, reverse engineering, disassembling, or decompiling React.
-- Creating any derivative works or other works based upon or derived
-  from React in whole or in part.
+1. Historical (React 4.2.7, 2017 — the version this project was built
+   against). Copyright (c) 2016 Overcode Technologies (cyberpwn),
+   proprietary EULA. A copy of that EULA is in the JAR at
+   `META-INF/eula.txt`. It prohibits copying, redistribution, and
+   derivative works. Consequently, the compiled "React Native Fix"
+   binary from 2017 is NOT distributed in this repository.
 
-Consequently:
+2. Current (VolmitSoftware/React on GitHub). Published under the
+   GNU General Public License v3.0. Source is open, forks are allowed
+   provided they (a) are also GPL-3.0, (b) preserve the upstream
+   copyright notices, and (c) publish their source.
 
-- The "React Native Fix" binary IS NOT distributed in this repository.
-- The `apollo` package source is NOT published here as derivative source.
-- The documentation under `docs/plugins/react-native-fix.md` describes
-  the structure of the fork for reproducibility by holders of a valid
-  React license, NOT as a distributable derivative work.
+The documentation under `docs/plugins/react-native-fix.md` describes the
+Apollo layer as a technical specification so that either path (a fork
+of the current GPL-3.0 React, or a reproduction against a historically
+licensed React) can be followed. The Apollo layer itself, as source,
+has not been published here, awaiting a port to current React or
+further decision from the maintainer.
 
-To use React legally in a server, obtain a license directly from
-Overcode Technologies (cyberpwn).
+To use React legally in a server, either build from
+https://github.com/VolmitSoftware/React under GPL-3.0, or obtain a
+licensed historical copy from Overcode Technologies.
