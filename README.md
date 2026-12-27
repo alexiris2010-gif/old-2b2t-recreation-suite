@@ -28,11 +28,11 @@ Lo que caracteriza el fenómeno:
 
 | Plugin | Versión | Papel en la receta |
 |---|---|---|
-| **React Native Fix** | `4.2.7p-1.12.2-native-fix` | Fork del React de cyberpwn con la capa `apollo`. Congela líquidos y redstone cuando detecta inestabilidad, activa `paperConfig.fastDrainLava` por mundo, y tiene un `NativeRecovery` que descongela por lotes a un ritmo controlado. |
-| **Lava2016 Mixto** | `0.4.0` | Intercepta la generación de cobblestone agua-lava a nivel `BlockPhysicsEvent` y la hace de forma controlada, por sesiones por-mundo, con reentrance guards y throttling temporal. Replica el look "batcheado" del optimizador de fluidos que 2b2t tenía en 2016. |
-| **TpsHold** | `5.1` | Fija los TPS del servidor a un techo configurable (1-8) usando intervalos aleatorizados entre ticks (clase `Pulse`) para que la caída de TPS parezca orgánica en lugar de un plano fijo. Es el que mantiene al servidor por debajo del umbral `low.tps` de React y por tanto el que activa la supresión constante de líquidos. Comando: `/tpshold <off\|1-8>`. |
+| **[React Native Fix](docs/plugins/react-native-fix.md)** | `4.2.7p-1.12.2-native-fix` | Fork del React de cyberpwn con la capa `apollo`. Congela líquidos y redstone cuando detecta inestabilidad, activa `paperConfig.fastDrainLava` por mundo, y tiene un `NativeRecovery` que descongela por lotes a un ritmo controlado. |
+| **[Lava2016 Mixto](docs/plugins/lava2016-mixto.md)** | `0.4.0` | Intercepta la generación de cobblestone agua-lava a nivel `BlockPhysicsEvent` y la hace de forma controlada, por sesiones por-mundo, con reentrance guards y throttling temporal. Replica el look "batcheado" del optimizador de fluidos que 2b2t tenía en 2016. |
+| **[TpsHold](docs/plugins/tpshold.md)** | `5.1` | Fija los TPS del servidor a un techo configurable (1-8) usando intervalos aleatorizados entre ticks (clase `Pulse`) para que la caída de TPS parezca orgánica en lugar de un plano fijo. Es el que mantiene al servidor por debajo del umbral `low.tps` de React y por tanto el que activa la supresión constante de líquidos. Comando: `/tpshold <off\|1-8>`. |
 
-Los binarios (`.jar`) se distribuyen en la pestaña [Releases](../../releases) del repo, no en el árbol de código.
+Cada plugin tiene su documentación técnica detallada en [`docs/plugins/`](./docs/plugins). Los binarios (`.jar`) se distribuyen en la pestaña [Releases](../../releases) del repo, no en el árbol de código.
 
 ---
 
