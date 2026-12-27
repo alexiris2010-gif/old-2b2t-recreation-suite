@@ -28,11 +28,11 @@ Lo que caracteriza el fenómeno:
 
 | Plugin | Versión | Papel en la receta |
 |---|---|---|
-| **[React Native Fix](docs/plugins/react-native-fix.md)** | `4.2.7p-1.12.2-native-fix` | Fork del React de cyberpwn con la capa `apollo`. Congela líquidos y redstone cuando detecta inestabilidad, activa `paperConfig.fastDrainLava` por mundo, y tiene un `NativeRecovery` que descongela por lotes a un ritmo controlado. |
+| **[React Native Fix](docs/plugins/react-native-fix.md)** ⚠️ | `4.2.7p-1.12.2-native-fix` | Fork del React de cyberpwn con la capa `apollo`. Congela líquidos y redstone cuando detecta inestabilidad, activa `paperConfig.fastDrainLava` por mundo, y tiene un `NativeRecovery` que descongela por lotes a un ritmo controlado. **No distribuido en Releases** por restricciones de la EULA del React original — ver [su doc](docs/plugins/react-native-fix.md) para los detalles. |
 | **[Lava2016 Mixto](docs/plugins/lava2016-mixto.md)** | `0.4.0` | Intercepta la generación de cobblestone agua-lava a nivel `BlockPhysicsEvent` y la hace de forma controlada, por sesiones por-mundo, con reentrance guards y throttling temporal. Replica el look "batcheado" del optimizador de fluidos que 2b2t tenía en 2016. |
 | **[TpsHold](docs/plugins/tpshold.md)** | `5.1` | Fija los TPS del servidor a un techo configurable (1-8) usando intervalos aleatorizados entre ticks (clase `Pulse`) para que la caída de TPS parezca orgánica en lugar de un plano fijo. Es el que mantiene al servidor por debajo del umbral `low.tps` de React y por tanto el que activa la supresión constante de líquidos. Comando: `/tpshold <off\|1-8>`. |
 
-Cada plugin tiene su documentación técnica detallada en [`docs/plugins/`](./docs/plugins). Los binarios (`.jar`) se distribuyen en la pestaña [Releases](../../releases) del repo, no en el árbol de código.
+Cada plugin tiene su documentación técnica detallada en [`docs/plugins/`](./docs/plugins). Los binarios de los plugins propios (Lava2016 Mixto, TpsHold) se distribuyen en la pestaña [Releases](../../releases) del repo.
 
 ---
 
@@ -55,12 +55,13 @@ Si alguien quiere portar a 1.10/1.11, los dos puntos de cambio están en:
 ## Instalación
 
 1. Montar un Paper 1.12.2 limpio.
-2. Descargar los JARs de la [última release](../../releases/latest).
-3. Copiarlos a `plugins/`.
-4. Arrancar el servidor una vez para generar los `config.yml` por defecto.
-5. Parar el servidor.
-6. Copiar los ficheros del directorio `configs/` de este repo encima de los generados por React.
-7. Arrancar el servidor y probar con `/lava2016 on <nombre-del-mundo>` y `/tpshold 8`.
+2. Descargar los JARs disponibles de la [última release](../../releases/latest): `Lava2016-Mixto-0.4.0.jar` y `TpsHold-5.1.jar`.
+3. Obtener legalmente el **React de cyberpwn** por tus medios (no se puede redistribuir aquí). Aplicar los cambios de la capa `apollo` según lo descrito en [su doc](docs/plugins/react-native-fix.md).
+4. Copiar todos los JARs a `plugins/`.
+5. Arrancar el servidor una vez para generar los `config.yml` por defecto.
+6. Parar el servidor.
+7. Copiar los ficheros del directorio `configs/` de este repo encima de los generados por React.
+8. Arrancar el servidor y probar con `/lava2016 on <nombre-del-mundo>` y `/tpshold 8`.
 
 ---
 
@@ -147,7 +148,7 @@ Una versión más detallada del proceso se publicará en un post de Reddit en r/
 
 ## Créditos
 
-- **React** original por **cyberpwn** — repo original: https://github.com/cyberpwnn/React
+- **React** original por **cyberpwn** — propiedad de Overcode Technologies, bajo EULA propietaria
 - **Capa Apollo y Native Fix** por **FUAN389FUNA3F**
 - **Lava2016 Mixto** por **FUAN389FUNA3F**, con asistencia de ChatGPT y Claude en depuración
 - **TpsHold** por **FUAN389FUNA3F**
@@ -155,8 +156,8 @@ Una versión más detallada del proceso se publicará en un post de Reddit en r/
 
 ## Licencia
 
-- **Plugins propios** (Lava2016 Mixto, capa Apollo, TpsHold): **MIT** — ver [`LICENSE`](./LICENSE).
-- **React Native Fix** es un fork derivado del React de cyberpwn. Antes de distribuir el binario completo en una release, hay que confirmar la licencia del repo original y adjuntar la nota correspondiente. Mientras tanto, solo se distribuye la capa `apollo` como código separado.
+- **Plugins propios** (Lava2016 Mixto, TpsHold): **MIT** — ver [`LICENSE`](./LICENSE).
+- **React Native Fix** (la capa `apollo` incluida): basado en el React de cyberpwn, que tiene una **EULA propietaria** © 2016 Overcode Technologies. No se distribuye el binario y el código no se publica como derivative work. La documentación de la capa `apollo` está aquí con fines educativos y de reproducibilidad para quien tenga una licencia válida de React.
 
 ---
 
