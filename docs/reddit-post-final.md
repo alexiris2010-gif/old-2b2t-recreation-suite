@@ -28,18 +28,6 @@
 >
 > If you build a lavacast in vanilla Minecraft, the cobblegen propagates outward from every water-lava contact and fills the shape cleanly. That is NOT what you see in 2b2t from this period.
 >
-> ## What it wasn't
->
-> The hypotheses I rejected during the process:
->
-> - **"Physics bug"**: too vague, no reproduction path
-> - **Normal TNT**: destroys surrounding blocks too cleanly, doesn't leave debris
-> - **End Crystal**: also too clean, debris doesn't survive
-> - **Stuck Wither**: leaves straight tunnels, not chunky rounded damage
-> - **Sponges**: would need thousands, and water refills through adjacent updates anyway
->
-> None of these explained walls being half-solidified while the crest was clean.
->
 > ## The breakthrough
 >
 > It came from a FitMC clip where he was building a cast and water/lava literally froze in midair for several seconds. He had to logout and log back in for the chunk to re-tick. That's the signature of a plugin canceling `BlockFromToEvent` on a condition, then thawing on chunk reload.
@@ -101,6 +89,5 @@
 > - Confirmation or refutation of the 2016 fluid-optimizer hypothesis. If you were playing then, or know someone who was, chime in.
 > - Screenshots from 2015 / 2016 / 2017 lavacasts you have around, for timeline comparison.
 > - A port of the Apollo layer to the current GPL-3.0 React would benefit the whole community.
-> - Ports of TpsHold and Lava2016 to 1.10/1.11 if someone wants to try.
 >
 > Thanks for reading. This has been a months-long hobby obsession and it feels good to have it written down.
